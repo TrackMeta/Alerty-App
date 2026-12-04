@@ -254,6 +254,7 @@ function pintar() {
       <td>${esc(n.vence_el || '—')}<small>${dias}</small></td>
       <td><div class="acts">
         <button class="btn suave mini" onclick="verPagos(${i})">Pagos</button>
+        <button class="btn suave mini" onclick="pagoPrueba(${i})">Pago de prueba</button>
         <button class="btn suave mini" onclick="verEquipo(${i})">Equipo</button>
         <button class="btn suave mini" onclick="renovar(${i})">Renovar</button>
         <button class="btn suave mini" onclick="claveDueno(${i})">Clave del dueño</button>
@@ -307,6 +308,14 @@ async function cambiarClave(userId, quien) {
   try { await rpc('admin_cambiar_clave', { p_user_id: userId, p_clave: v }); alert(`✓ Listo. La contraseña nueva de ${quien} es: ${v}`); }
   catch (e) { alert('No se pudo: ' + e.message); }
 }
+async function pagoPrueba(i) {
+  const n = negocios[i];
+  if (!confirm(`¿Enviar un pago de prueba a "${n.handle}"?
+
+Sonará en los celulares de sus trabajadores y en la web, como "Yape, 1 sol de Prueba de ¿Llegó?". No mueve dinero y no suma en los totales.`)) return;
+  try { await rpc('admin_pago_prueba', { p_negocio: n.id }); alert('✓ Pago de prueba enviado. Debería sonar en unos segundos.'); }
+  catch (e) { alert('No se pudo: ' + e.message + (/function|schema cache/i.test(e.message) ? ' — Falta correr supabase/fase7.sql en Supabase.' : '')); }
+}
 function claveDueno(i) {
   const n = negocios[i];
   if (!n.owner_user_id) return alert('Este negocio no tiene dueño.');
@@ -334,13 +343,14 @@ async function verPagos(i) {
   try {
     const data = await rpc('admin_pagos', { p_negocio: n.id, p_limite: 200 });
     if (!data.length) return abrirDetalle('Pagos de ' + n.handle, '<p class="vacio">Este negocio todavía no tiene pagos.</p>');
-    const total = data.reduce((s, p) => s + Number(p.monto), 0);
+    const total = data.filter(p => !p.prueba).reduce((s, p) => s + Number(p.monto), 0);
     let h = `<div class="resumen"><div class="chip"><b>${data.length}</b>últimos pagos</div><div class="chip"><b>${soles(total)}</b>suman</div></div>`;
     h += '<div class="tabla"><table><tr><th>Llegó</th><th>Medio</th><th>De</th><th>Monto</th><th>Código</th><th>Aviso original</th></tr>';
     for (const p of data) {
       const hora = new Date(p.notificado_el || p.creado_el).toLocaleString('es-PE');
-      const medio = (p.origen === 'plin' ? 'Plin' : 'Yape') + (p.app && p.app.toLowerCase() !== p.origen ? ' · ' + p.app : '');
-      h += `<tr><td>${esc(hora)}</td><td>${esc(medio)}</td><td>${esc(p.pagador || '—')}</td><td><b>${soles(p.monto)}</b></td>
+      const base = p.origen === 'plin' ? 'Plin' : p.origen === 'banco' ? 'Transferencia' : 'Yape';
+      const medio = base + (p.app && p.app.toLowerCase() !== p.origen ? ' · ' + p.app : '');
+      h += `<tr><td>${esc(hora)}</td><td>${esc(medio)}</td><td>${esc(p.pagador || '—')}${p.prueba ? ' <span class="pill p-ojo">prueba</span>' : ''}</td><td><b>${soles(p.monto)}</b></td>
         <td>${p.codigo ? '<span class="pill p-cod">' + esc(p.codigo) + '</span>' : '—'}</td><td class="texto">${esc(p.texto || '')}</td></tr>`;
     }
     abrirDetalle('Pagos de ' + n.handle, h + '</table></div>');
