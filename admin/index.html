@@ -87,6 +87,7 @@
     <label class="campo"><span>Contraseña</span><input id="lClave" type="password" autocomplete="current-password" required></label>
     <button class="btn ancho" id="lBoton" type="submit">Ingresar</button>
     <p class="err" id="lError" role="alert"></p>
+    <p style="margin-top:14px;font-size:14px"><a href="../entrar/?dueno" style="color:var(--violeta)">Volver a mis pagos</a></p>
   </form>
 </section>
 
@@ -99,7 +100,7 @@
         <h1>¿Llegó? · Administración</h1>
         <p>Negocios, suscripciones y cuentas</p>
       </div>
-      <div class="yo"><span id="yoCorreo"></span><button class="btn mini" onclick="salir()">Salir</button></div>
+      <div class="yo"><span id="yoCorreo"></span><a class="btn mini" href="../entrar/" style="text-decoration:none;color:#fff">Mis pagos</a><button class="btn mini" onclick="salir()">Salir</button></div>
     </div>
   </header>
 
@@ -140,7 +141,7 @@
 const URL_SB = 'https://iehfuzzfieawkpoehkru.supabase.co';
 // Llave pública (la misma que va en la app). La protección está en las funciones admin_* de Supabase.
 const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImllaGZ1enpmaWVhd2twb2Voa3J1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MTA1ODgsImV4cCI6MjA5ODA4NjU4OH0.STE0xrnnh5hn59BhYGJ6SaYKxuomGYoID8xtNb9lkfM';
-const sb = supabase.createClient(URL_SB, ANON, { auth: { persistSession:true, autoRefreshToken:true, storageKey:'llego-admin' } });
+const sb = supabase.createClient(URL_SB, ANON, { auth: { persistSession:true, autoRefreshToken:true, storageKey:'llego-trabajador' } });
 
 const $ = id => document.getElementById(id);
 let negocios = [];
@@ -174,7 +175,7 @@ async function rpc(nombre, params) {
 async function iniciar() {
   const { data } = await sb.auth.getSession();
   if (data.session && await esAdmin()) return mostrarPanel(data.session.user.email);
-  if (data.session) await sb.auth.signOut();
+  if (data.session) $('lError').textContent = 'La cuenta abierta (' + data.session.user.email + ') no es de administrador. Entra con la tuya.';
   $('vistaLogin').classList.remove('oculto');
 }
 async function esAdmin() {
@@ -184,7 +185,12 @@ $('formLogin').addEventListener('submit', async e => {
   e.preventDefault();
   const err = $('lError'); err.textContent = ''; $('lBoton').disabled = true;
   const { data, error } = await sb.auth.signInWithPassword({ email: $('lCorreo').value.trim().toLowerCase(), password: $('lClave').value });
-  if (error) { err.textContent = /fetch|network/i.test(error.message) ? 'Sin conexión.' : 'Correo o contraseña incorrectos.'; $('lBoton').disabled = false; return; }
+  if (error) {
+    err.textContent = /fetch|network/i.test(error.message) ? 'Sin conexión.'
+      : /invalid login/i.test(error.message) ? 'Correo o contraseña incorrectos.'
+      : 'No se pudo entrar: ' + error.message;
+    $('lBoton').disabled = false; return;
+  }
   if (!await esAdmin()) { await sb.auth.signOut(); err.textContent = 'Esta cuenta no es de administrador.'; $('lBoton').disabled = false; return; }
   $('lBoton').disabled = false; $('lClave').value = '';
   mostrarPanel(data.user.email);
