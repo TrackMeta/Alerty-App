@@ -4,249 +4,366 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>¿Llegó? · Panel de administración</title>
-<link rel="icon" type="image/png" href="../logo.png">
+<title>¿Llegó? · Administración</title>
+<link rel="icon" type="image/png" href="https://trackmeta.github.io/Alerty-App/logo.png">
 <style>
-  :root { --azul:#5215D8; --morado:#8B5CF6; --primary:#5215D8; }
-  * { box-sizing:border-box; font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif; }
-  body { margin:0; background:#F7F5FF; color:#17102F; }
-  header { background:linear-gradient(160deg,#5215D8,#6A2CEB 60%,#8B5CF6); color:#fff; padding:24px 28px 30px; border-radius:0 0 28px 28px; display:flex; align-items:center; gap:16px; }
-  header img { width:58px; height:58px; background:#fff; border-radius:18px; padding:6px; }
-  header h1 { margin:0; font-size:26px; }
-  header p { margin:4px 0 0; opacity:.9; }
-  .wrap { max-width:980px; margin:0 auto; padding:20px; }
-  .card { background:#fff; border:1px solid #EDE5FF; border-radius:22px; padding:22px; margin-bottom:18px; box-shadow:0 10px 30px rgba(82,21,216,.06); }
-  .card h2 { margin:0 0 14px; font-size:18px; }
-  label { display:block; font-size:13px; color:#555; margin:10px 0 4px; }
-  input { width:100%; padding:11px 12px; border:1.5px solid #EDE5FF; border-radius:14px; font-size:15px; }
-  button { background:var(--primary); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; font-size:14px; cursor:pointer; }
-  button.ghost { background:#EDE5FF; color:var(--primary); }
-  button.danger { background:#fde8e8; color:#c62828; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; }
-  .row > div { flex:1; min-width:160px; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th,td { text-align:left; padding:10px 8px; border-bottom:1px solid #eef; font-size:14px; }
-  .pill { padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
-  .ok { background:#e6f4ea; color:#1e7e34; }
-  .susp { background:#fdecea; color:#c62828; }
-  .d-ok { background:#e6f4ea; color:#1e7e34; }
-  .d-soon { background:#fff4e5; color:#b26a00; }
-  .d-bad { background:#fdecea; color:#c62828; }
-  .warn { background:#fff7e6; border:1px solid #ffd591; padding:10px 14px; border-radius:10px; font-size:13px; color:#8a6d3b; }
-  .msg { margin-top:10px; font-size:14px; }
-  .err { color:#c62828; } .good { color:#1e7e34; }
-  .acts { display:flex; gap:6px; flex-wrap:wrap; }
-  .summary { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-  .chip { background:#EDE5FF; border-radius:12px; padding:10px 14px; font-size:14px; }
-  .chip b { font-size:18px; display:block; }
+  :root { --violeta:#5215D8; --amatista:#8B5CF6; --lavanda:#EDE5FF; --fondo:#F7F5FF; --oscuro:#17102F; --gris:#6E6787;
+          --verde:#1FA855; --verde-f:#E3F6EA; --rojo:#D93636; --rojo-f:#FDECEC; --ambar:#B86E00; --ambar-f:#FFF3DD; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; }
+  body { background:var(--fondo); color:var(--oscuro); min-height:100vh; }
+  button { font:inherit; cursor:pointer; border:0; }
+  input { font:inherit; color:inherit; }
+  .oculto { display:none !important; }
+
+  /* Ingreso */
+  .login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:linear-gradient(180deg,#fff 0%,var(--fondo) 55%,var(--lavanda) 100%); }
+  .login form { width:100%; max-width:400px; background:#fff; border:1px solid var(--lavanda); border-radius:28px; padding:32px 26px;
+    box-shadow:0 20px 50px rgba(82,21,216,.10); text-align:center; }
+  .login img { width:84px; height:84px; }
+  .login h1 { font-size:24px; margin-top:8px; }
+  .login p.sub { color:var(--gris); margin:4px 0 22px; }
+  .campo { display:block; text-align:left; margin-bottom:12px; }
+  .campo span { display:block; font-size:13px; color:var(--gris); margin:0 0 5px 4px; }
+  .campo input, .campo select { width:100%; padding:13px 15px; border:1.5px solid var(--lavanda); border-radius:16px; font-size:15px; background:#fff; outline:0; }
+  .campo input:focus { border-color:var(--violeta); box-shadow:0 0 0 4px rgba(82,21,216,.1); }
+  .btn { background:var(--violeta); color:#fff; border-radius:999px; padding:12px 20px; font-weight:600; font-size:15px; }
+  .btn.ancho { width:100%; padding:15px; font-size:16px; margin-top:6px; box-shadow:0 10px 24px rgba(82,21,216,.25); }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .btn.suave { background:var(--lavanda); color:var(--violeta); }
+  .btn.peligro { background:var(--rojo-f); color:var(--rojo); }
+  .btn.mini { padding:7px 12px; font-size:13px; }
+  .err { color:var(--rojo); font-size:14px; margin-top:12px; min-height:18px; }
+  .ok { color:var(--verde); }
+
+  /* Panel */
+  header { background:linear-gradient(160deg,#5215D8,#6A2CEB 60%,#8B5CF6); color:#fff; padding:22px 24px 28px; border-radius:0 0 30px 30px; }
+  .hin { max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header img { width:52px; height:52px; background:#fff; border-radius:16px; padding:5px; }
+  header h1 { font-size:24px; }
+  header p { opacity:.9; font-size:14px; }
+  .yo { margin-left:auto; display:flex; align-items:center; gap:10px; font-size:14px; }
+  .yo .btn { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); }
+  main { max-width:1120px; margin:0 auto; padding:20px 18px 50px; }
+  .resumen { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px; }
+  .chip { background:#fff; border:1px solid var(--lavanda); border-radius:20px; padding:14px 16px; font-size:13px; color:var(--gris); }
+  .chip b { display:block; font-size:24px; color:var(--oscuro); }
+  .card { background:#fff; border:1px solid var(--lavanda); border-radius:24px; padding:22px; margin-bottom:18px; box-shadow:0 10px 30px rgba(82,21,216,.05); }
+  .card h2 { font-size:18px; margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .card h2 .der { margin-left:auto; display:flex; gap:8px; }
+  details summary { cursor:pointer; font-weight:700; font-size:18px; list-style:none; display:flex; align-items:center; gap:8px; }
+  details summary::before { content:"+"; width:28px; height:28px; border-radius:50%; background:var(--lavanda); color:var(--violeta); display:inline-flex; align-items:center; justify-content:center; font-weight:700; }
+  details[open] summary::before { content:"–"; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:4px 14px; margin-top:16px; }
+  .con-boton { display:flex; gap:8px; }
+  .con-boton input { flex:1; }
+  .buscar { padding:10px 14px; border:1.5px solid var(--lavanda); border-radius:999px; font-size:14px; min-width:220px; outline:0; }
+  .tabla { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--gris); font-weight:600; font-size:12px; padding:8px; border-bottom:1px solid var(--lavanda); white-space:nowrap; }
+  td { padding:12px 8px; border-bottom:1px solid var(--lavanda); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td small { display:block; color:var(--gris); font-size:12px; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .p-ok { background:var(--verde-f); color:var(--verde); }
+  .p-mal { background:var(--rojo-f); color:var(--rojo); }
+  .p-ojo { background:var(--ambar-f); color:var(--ambar); }
+  .p-cod { background:var(--lavanda); color:var(--violeta); letter-spacing:.5px; }
+  .acts { display:flex; gap:6px; flex-wrap:wrap; min-width:260px; }
+  .vacio { color:var(--gris); padding:16px 0; }
+  .aviso { background:var(--lavanda); color:var(--violeta); border-radius:16px; padding:12px 16px; font-size:14px; margin-top:12px; }
+  .texto { font-size:12px; color:var(--gris); max-width:300px; }
 </style>
 </head>
 <body>
-<header>
-  <img src="../logo.png" alt="">
-  <div>
-  <h1>¿Llegó? · Panel de administración</h1>
-  <p>Crea dueños y administra sus suscripciones y vencimientos</p>
-  </div>
-</header>
 
-<div class="wrap">
+<!-- ============ INGRESO ============ -->
+<section id="vistaLogin" class="login oculto">
+  <form id="formLogin">
+    <img src="https://trackmeta.github.io/Alerty-App/logo.png" alt="¿Llegó?">
+    <h1>Administración</h1>
+    <p class="sub">Entra con tu cuenta de administrador</p>
+    <label class="campo"><span>Correo</span><input id="lCorreo" type="email" autocomplete="username" required></label>
+    <label class="campo"><span>Contraseña</span><input id="lClave" type="password" autocomplete="current-password" required></label>
+    <button class="btn ancho" id="lBoton" type="submit">Ingresar</button>
+    <p class="err" id="lError" role="alert"></p>
+  </form>
+</section>
 
-  <div class="card">
-    <h2>Conexión</h2>
-    <div class="warn">⚠️ La <b>service_role key</b> es tu llave maestra. No se guarda: la escribes cada vez. No la subas a internet.</div>
-    <label>Project URL</label>
-    <input id="url" value="https://iehfuzzfieawkpoehkru.supabase.co">
-    <label>service_role key</label>
-    <input id="key" type="password" placeholder="Pega aquí la service_role key (NO la anon)">
-  </div>
-
-  <div class="card">
-    <h2>Crear dueño</h2>
-    <div class="row">
-      <div><label>Negocio (handle, único)</label><input id="c_handle" placeholder="bodega-bertha"></div>
-      <div><label>Nombre visible</label><input id="c_nombre" placeholder="Bodega Bertha"></div>
+<!-- ============ PANEL ============ -->
+<section id="vistaPanel" class="oculto">
+  <header>
+    <div class="hin">
+      <img src="https://trackmeta.github.io/Alerty-App/logo.png" alt="">
+      <div>
+        <h1>¿Llegó? · Administración</h1>
+        <p>Negocios, suscripciones y cuentas</p>
+      </div>
+      <div class="yo"><span id="yoCorreo"></span><button class="btn mini" onclick="salir()">Salir</button></div>
     </div>
-    <div class="row">
-      <div><label>Correo (usuario)</label><input id="c_correo" placeholder="dueno@correo.com"></div>
-      <div><label>Contraseña</label><input id="c_pass" placeholder="contraseña"></div>
+  </header>
+
+  <main>
+    <div class="resumen" id="resumen"></div>
+
+    <div class="card">
+      <details id="crearCaja">
+        <summary>Crear negocio</summary>
+        <div class="grid">
+          <label class="campo"><span>Negocio (con esto entran, sin espacios)</span><input id="cHandle" placeholder="bodega-bertha"></label>
+          <label class="campo"><span>Nombre visible</span><input id="cNombre" placeholder="Bodega Bertha"></label>
+          <label class="campo"><span>Correo del dueño</span><input id="cCorreo" type="email" placeholder="dueno@correo.com"></label>
+          <label class="campo"><span>Contraseña del dueño</span>
+            <span class="con-boton"><input id="cClave" placeholder="mínimo 6"><button class="btn suave mini" type="button" onclick="$('cClave').value = claveAlAzar()">Generar</button></span></label>
+          <label class="campo"><span>Vence el</span><input id="cVence" type="date"></label>
+          <label class="campo"><span>Máximo de trabajadores</span><input id="cMax" type="number" min="0" value="5"></label>
+        </div>
+        <button class="btn" onclick="crearNegocio()">Crear negocio</button>
+        <p class="err" id="cMsg"></p>
+      </details>
     </div>
-    <div class="row">
-      <div><label>Vence el</label><input id="c_vence" type="date"></div>
-      <div><label>Máx. trabajadores</label><input id="c_max" type="number" value="5"></div>
+
+    <div class="card">
+      <h2>Negocios <span class="der"><input class="buscar" id="buscar" placeholder="Buscar negocio o correo…" oninput="pintar()"><button class="btn suave mini" onclick="cargar()">Recargar</button></span></h2>
+      <div class="tabla" id="lista"><p class="vacio">Cargando…</p></div>
     </div>
-    <br>
-    <button onclick="crearDueno()">Crear dueño</button>
-    <div id="c_msg" class="msg"></div>
-  </div>
 
-  <div class="card">
-    <h2>Negocios <button class="ghost" style="float:right" onclick="cargar()">Recargar</button></h2>
-    <div id="resumen" class="summary"></div>
-    <div id="lista">Pulsa “Recargar” para ver los negocios.</div>
-  </div>
+    <div class="card oculto" id="detalle">
+      <h2><span id="detTitulo"></span><span class="der"><button class="btn suave mini" onclick="$('detalle').classList.add('oculto')">Cerrar</button></span></h2>
+      <div id="detCuerpo"></div>
+    </div>
+  </main>
+</section>
 
-  <div class="card" id="cardPagos" style="display:none">
-    <h2 id="pagosTitulo">Pagos</h2>
-    <div id="pagos"></div>
-  </div>
-
-
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-function H() {
-  const k = $('key').value.trim();
-  return { apikey:k, Authorization:'Bearer '+k, 'Content-Type':'application/json' };
-}
-function base() { return $('url').value.trim().replace(/\/$/,''); }
+const URL_SB = 'https://iehfuzzfieawkpoehkru.supabase.co';
+// Llave pública (la misma que va en la app). La protección está en las funciones admin_* de Supabase.
+const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImllaGZ1enpmaWVhd2twb2Voa3J1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1MTA1ODgsImV4cCI6MjA5ODA4NjU4OH0.STE0xrnnh5hn59BhYGJ6SaYKxuomGYoID8xtNb9lkfM';
+const sb = supabase.createClient(URL_SB, ANON, { auth: { persistSession:true, autoRefreshToken:true, storageKey:'llego-admin' } });
 
+const $ = id => document.getElementById(id);
+let negocios = [];
+
+// Texto que viene de afuera nunca se pone como HTML.
+function esc(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function soles(v) { return 'S/ ' + Number(v || 0).toFixed(2); }
+function hoyMas(meses, desde) {
+  const d = desde ? new Date(desde + 'T00:00:00') : new Date();
+  const base = d < new Date() ? new Date() : d;
+  base.setMonth(base.getMonth() + meses);
+  return base.toISOString().slice(0, 10);
+}
 function diasRestantes(vence) {
   if (!vence) return null;
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const v = new Date(vence + 'T00:00:00');
-  return Math.round((v - hoy) / 86400000);
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return Math.round((new Date(vence + 'T00:00:00') - hoy) / 86400000);
+}
+function claveAlAzar() {
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const n = new Uint32Array(8); crypto.getRandomValues(n);
+  return Array.from(n, x => a[x % a.length]).join('');
+}
+async function rpc(nombre, params) {
+  const { data, error } = await sb.rpc(nombre, params || {});
+  if (error) throw new Error(error.message);
+  return data;
 }
 
-async function crearDueno() {
-  const msg = $('c_msg'); msg.textContent = 'Creando...'; msg.className='msg';
-  try {
-    const correo = $('c_correo').value.trim();
-    const pass = $('c_pass').value;
-    const handle = $('c_handle').value.trim().toLowerCase();
-    const nombre = $('c_nombre').value.trim();
-    const vence = $('c_vence').value;
-    const max = parseInt($('c_max').value || '5', 10);
-    if (!correo || !pass || !handle || !vence) throw new Error('Completa correo, contraseña, negocio y vencimiento.');
-
-    let r = await fetch(base()+'/auth/v1/admin/users', {
-      method:'POST', headers:H(),
-      body: JSON.stringify({ email:correo, password:pass, email_confirm:true })
-    });
-    let u = await r.json();
-    if (!r.ok) throw new Error('Auth: '+(u.msg||u.error_description||JSON.stringify(u)));
-    const uid = u.id;
-
-    r = await fetch(base()+'/rest/v1/negocios', {
-      method:'POST', headers:{...H(), Prefer:'return=representation'},
-      body: JSON.stringify({ handle, nombre, owner_user_id:uid, estado:'active', vence_el:vence, max_trabajadores:max })
-    });
-    let neg = await r.json();
-    if (!r.ok) throw new Error('Negocio: '+JSON.stringify(neg));
-    const negId = neg[0].id;
-
-    r = await fetch(base()+'/rest/v1/perfiles', {
-      method:'POST', headers:H(),
-      body: JSON.stringify({ user_id:uid, negocio_id:negId, rol:'owner', nombre_visible:nombre||handle })
-    });
-    if (!r.ok) throw new Error('Perfil: '+JSON.stringify(await r.json()));
-
-    msg.textContent = '✓ Dueño creado: '+handle; msg.className='msg good';
-    cargar();
-  } catch(e) {
-    msg.textContent = '✗ '+e.message; msg.className='msg err';
-  }
+// ============ Sesión ============
+async function iniciar() {
+  const { data } = await sb.auth.getSession();
+  if (data.session && await esAdmin()) return mostrarPanel(data.session.user.email);
+  if (data.session) await sb.auth.signOut();
+  $('vistaLogin').classList.remove('oculto');
+}
+async function esAdmin() {
+  try { return await rpc('es_admin') === true; } catch { return false; }
+}
+$('formLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('lError'); err.textContent = ''; $('lBoton').disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('lCorreo').value.trim().toLowerCase(), password: $('lClave').value });
+  if (error) { err.textContent = /fetch|network/i.test(error.message) ? 'Sin conexión.' : 'Correo o contraseña incorrectos.'; $('lBoton').disabled = false; return; }
+  if (!await esAdmin()) { await sb.auth.signOut(); err.textContent = 'Esta cuenta no es de administrador.'; $('lBoton').disabled = false; return; }
+  $('lBoton').disabled = false; $('lClave').value = '';
+  mostrarPanel(data.user.email);
+});
+function mostrarPanel(correo) {
+  $('vistaLogin').classList.add('oculto');
+  $('vistaPanel').classList.remove('oculto');
+  $('yoCorreo').textContent = correo;
+  $('cVence').value = hoyMas(1);
+  cargar();
+}
+async function salir() {
+  await sb.auth.signOut();
+  location.reload();
 }
 
+// ============ Negocios ============
 async function cargar() {
-  const cont = $('lista'); cont.textContent = 'Cargando...'; $('resumen').innerHTML='';
+  $('lista').innerHTML = '<p class="vacio">Cargando…</p>';
   try {
-    const r = await fetch(base()+'/rest/v1/negocios?select=*', { headers:H() });
-    let data = await r.json();
-    if (!r.ok) throw new Error(JSON.stringify(data));
-    if (!data.length) { cont.textContent = 'No hay negocios todavía.'; return; }
-
-    // Ordenar por vencimiento más cercano primero.
-    data.sort((a,b) => (a.vence_el||'9999') < (b.vence_el||'9999') ? -1 : 1);
-
-    // Resumen.
-    let activos=0, porVencer=0, vencidos=0;
-    for (const n of data) {
-      const d = diasRestantes(n.vence_el);
-      if (n.estado==='active') activos++;
-      if (d!==null && d < 0) vencidos++;
-      else if (d!==null && d <= 7) porVencer++;
-    }
-    $('resumen').innerHTML =
-      `<div class="chip"><b>${data.length}</b>negocios</div>
-       <div class="chip"><b>${activos}</b>activos</div>
-       <div class="chip"><b>${porVencer}</b>vencen ≤ 7 días</div>
-       <div class="chip"><b>${vencidos}</b>vencidos</div>`;
-
-    let html = '<table><tr><th>Negocio</th><th>Nombre</th><th>Estado</th><th>Vence</th><th>Días</th><th>Acciones</th></tr>';
-    for (const n of data) {
-      const estadoPill = n.estado==='active' ? '<span class="pill ok">activo</span>' : '<span class="pill susp">suspendido</span>';
-      const d = diasRestantes(n.vence_el);
-      let diasPill = '<span class="pill">—</span>';
-      if (d!==null) {
-        const cls = d < 0 ? 'd-bad' : (d <= 7 ? 'd-soon' : 'd-ok');
-        const txt = d < 0 ? `vencido hace ${-d} d` : (d===0 ? 'vence hoy' : `${d} días`);
-        diasPill = `<span class="pill ${cls}">${txt}</span>`;
-      }
-      html += `<tr>
-        <td><b>${n.handle}</b></td>
-        <td>${n.nombre||''}</td>
-        <td>${estadoPill}</td>
-        <td>${n.vence_el||''}</td>
-        <td>${diasPill}</td>
-        <td><div class="acts">
-          <button class="ghost" onclick="verPagos('${n.id}','${n.handle}')">Pagos</button>
-          <button class="ghost" onclick="renovar('${n.id}','${n.vence_el||''}')">Renovar</button>
-          <button class="ghost" onclick="toggle('${n.id}','${n.estado}')">${n.estado==='active'?'Suspender':'Activar'}</button>
-          <button class="danger" onclick="borrar('${n.id}','${n.owner_user_id}','${n.handle}')">Eliminar</button>
-        </div></td>
-      </tr>`;
-    }
-    html += '</table>';
-    cont.innerHTML = html;
-  } catch(e) { cont.innerHTML = '<span class="err">Error: '+e.message+'</span>'; }
+    negocios = await rpc('admin_negocios');
+    pintar();
+  } catch (e) { $('lista').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
 }
 
-// Texto que viene de afuera (nombres de quien paga): nunca se pone como HTML.
-function esc(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pintar() {
+  let activos = 0, porVencer = 0, vencidos = 0, total30 = 0, pagos30 = 0;
+  for (const n of negocios) {
+    const d = diasRestantes(n.vence_el);
+    if (n.estado === 'active') activos++;
+    if (d !== null && d < 0) vencidos++; else if (d !== null && d <= 7) porVencer++;
+    total30 += Number(n.total_30d || 0); pagos30 += Number(n.pagos_30d || 0);
+  }
+  $('resumen').innerHTML =
+    `<div class="chip"><b>${negocios.length}</b>negocios</div>
+     <div class="chip"><b>${activos}</b>activos</div>
+     <div class="chip"><b>${porVencer}</b>vencen en 7 días</div>
+     <div class="chip"><b>${vencidos}</b>vencidos</div>
+     <div class="chip"><b>${pagos30}</b>pagos en 30 días · ${soles(total30)}</div>`;
 
-// Últimos pagos de un negocio, con todos los datos que trajo el aviso.
-async function verPagos(id, handle) {
-  const card = $('cardPagos'), cont = $('pagos');
-  card.style.display = 'block'; $('pagosTitulo').textContent = 'Pagos de ' + handle;
-  cont.textContent = 'Cargando...'; card.scrollIntoView({ behavior:'smooth' });
+  const q = $('buscar').value.trim().toLowerCase();
+  const lista = negocios.filter(n => !q || [n.handle, n.nombre, n.owner_email].some(x => (x || '').toLowerCase().includes(q)));
+  if (!lista.length) { $('lista').innerHTML = '<p class="vacio">' + (negocios.length ? 'Nada coincide con la búsqueda.' : 'Todavía no hay negocios. Crea el primero arriba.') + '</p>'; return; }
+
+  let h = '<table><tr><th>Negocio</th><th>Dueño</th><th>Equipo</th><th>Pagos 30 días</th><th>Estado</th><th>Vence</th><th>Acciones</th></tr>';
+  for (const n of lista) {
+    const d = diasRestantes(n.vence_el);
+    let dias = '<span class="pill">sin fecha</span>';
+    if (d !== null) {
+      const cls = d < 0 ? 'p-mal' : d <= 7 ? 'p-ojo' : 'p-ok';
+      dias = `<span class="pill ${cls}">${d < 0 ? 'vencido hace ' + (-d) + ' d' : d === 0 ? 'vence hoy' : d + ' días'}</span>`;
+    }
+    const estado = n.estado === 'active' ? '<span class="pill p-ok">activo</span>' : '<span class="pill p-mal">suspendido</span>';
+    const i = negocios.indexOf(n);
+    h += `<tr>
+      <td><b>${esc(n.handle)}</b><small>${esc(n.nombre || '')}</small></td>
+      <td>${esc(n.owner_email || '—')}</td>
+      <td>${n.trabajadores} / ${n.max_trabajadores}</td>
+      <td>${n.pagos_30d}<small>${soles(n.total_30d)}</small></td>
+      <td>${estado}</td>
+      <td>${esc(n.vence_el || '—')}<small>${dias}</small></td>
+      <td><div class="acts">
+        <button class="btn suave mini" onclick="verPagos(${i})">Pagos</button>
+        <button class="btn suave mini" onclick="verEquipo(${i})">Equipo</button>
+        <button class="btn suave mini" onclick="renovar(${i})">Renovar</button>
+        <button class="btn suave mini" onclick="claveDueno(${i})">Clave del dueño</button>
+        <button class="btn suave mini" onclick="limite(${i})">Límite</button>
+        <button class="btn suave mini" onclick="cambiarEstado(${i})">${n.estado === 'active' ? 'Suspender' : 'Activar'}</button>
+        <button class="btn peligro mini" onclick="eliminar(${i})">Eliminar</button>
+      </div></td></tr>`;
+  }
+  $('lista').innerHTML = h + '</table>';
+}
+
+async function crearNegocio() {
+  const msg = $('cMsg'); msg.className = 'err'; msg.textContent = 'Creando…';
   try {
-    const r = await fetch(base()+'/rest/v1/pagos?negocio_id=eq.'+id+'&select=*&order=creado_el.desc&limit=200', { headers:H() });
-    const data = await r.json();
-    if (!r.ok) throw new Error(JSON.stringify(data));
-    if (!data.length) { cont.textContent = 'Este negocio todavía no tiene pagos.'; return; }
-    const total = data.reduce((s,p) => s + Number(p.monto), 0);
-    let html = `<div class="summary"><div class="chip"><b>${data.length}</b>últimos pagos</div><div class="chip"><b>S/ ${total.toFixed(2)}</b>suman</div></div>`;
-    html += '<table><tr><th>Llegó</th><th>Medio</th><th>De</th><th>Monto</th><th>Código</th><th>Aviso original</th></tr>';
+    const clave = $('cClave').value;
+    await rpc('admin_crear_negocio', {
+      p_handle: $('cHandle').value, p_nombre: $('cNombre').value, p_correo: $('cCorreo').value,
+      p_clave: clave, p_vence: $('cVence').value || null, p_max: parseInt($('cMax').value || '5', 10)
+    });
+    msg.className = 'err ok';
+    msg.textContent = `✓ Listo. Dale al dueño: negocio "${$('cHandle').value.trim().toLowerCase()}", correo ${$('cCorreo').value.trim().toLowerCase()} y su contraseña.`;
+    ['cHandle', 'cNombre', 'cCorreo', 'cClave'].forEach(id => $(id).value = '');
+    cargar();
+  } catch (e) { msg.textContent = '✗ ' + e.message; }
+}
+
+async function actualizar(i, cambios) {
+  try { await rpc('admin_actualizar_negocio', Object.assign({ p_id: negocios[i].id }, cambios)); cargar(); }
+  catch (e) { alert('No se pudo: ' + e.message); }
+}
+function renovar(i) {
+  const n = negocios[i];
+  const v = prompt(`Nueva fecha de vencimiento para "${n.handle}" (AAAA-MM-DD):`, hoyMas(1, n.vence_el));
+  if (v) actualizar(i, { p_vence: v, p_estado: 'active' });
+}
+function limite(i) {
+  const n = negocios[i];
+  const v = prompt(`¿Cuántos trabajadores puede tener "${n.handle}"?`, n.max_trabajadores);
+  if (v !== null && v !== '' && !isNaN(parseInt(v, 10))) actualizar(i, { p_max: parseInt(v, 10) });
+}
+function cambiarEstado(i) {
+  const n = negocios[i];
+  const nuevo = n.estado === 'active' ? 'suspended' : 'active';
+  if (nuevo === 'suspended' && !confirm(`¿Suspender "${n.handle}"? Dejará de anunciar y repartir pagos.`)) return;
+  actualizar(i, { p_estado: nuevo });
+}
+async function cambiarClave(userId, quien) {
+  const sug = claveAlAzar();
+  const v = prompt(`Contraseña nueva para ${quien} (mínimo 4). Puedes usar esta o escribir otra:`, sug);
+  if (!v) return;
+  try { await rpc('admin_cambiar_clave', { p_user_id: userId, p_clave: v }); alert(`✓ Listo. La contraseña nueva de ${quien} es: ${v}`); }
+  catch (e) { alert('No se pudo: ' + e.message); }
+}
+function claveDueno(i) {
+  const n = negocios[i];
+  if (!n.owner_user_id) return alert('Este negocio no tiene dueño.');
+  cambiarClave(n.owner_user_id, `el dueño de "${n.handle}" (${n.owner_email})`);
+}
+async function eliminar(i) {
+  const n = negocios[i];
+  const ok = prompt(`Esto borra "${n.handle}" con su dueño, sus trabajadores y TODOS sus pagos. No se puede deshacer.\n\nPara confirmar escribe: ${n.handle}`);
+  if (ok === null) return;
+  if (ok.trim().toLowerCase() !== n.handle) return alert('No coincide. No se borró nada.');
+  try { await rpc('admin_eliminar_negocio', { p_id: n.id }); $('detalle').classList.add('oculto'); cargar(); }
+  catch (e) { alert('No se pudo: ' + e.message); }
+}
+
+// ============ Detalle: pagos y equipo ============
+function abrirDetalle(titulo, html) {
+  $('detTitulo').textContent = titulo;
+  $('detCuerpo').innerHTML = html;
+  $('detalle').classList.remove('oculto');
+  $('detalle').scrollIntoView({ behavior: 'smooth' });
+}
+async function verPagos(i) {
+  const n = negocios[i];
+  abrirDetalle('Pagos de ' + n.handle, '<p class="vacio">Cargando…</p>');
+  try {
+    const data = await rpc('admin_pagos', { p_negocio: n.id, p_limite: 200 });
+    if (!data.length) return abrirDetalle('Pagos de ' + n.handle, '<p class="vacio">Este negocio todavía no tiene pagos.</p>');
+    const total = data.reduce((s, p) => s + Number(p.monto), 0);
+    let h = `<div class="resumen"><div class="chip"><b>${data.length}</b>últimos pagos</div><div class="chip"><b>${soles(total)}</b>suman</div></div>`;
+    h += '<div class="tabla"><table><tr><th>Llegó</th><th>Medio</th><th>De</th><th>Monto</th><th>Código</th><th>Aviso original</th></tr>';
     for (const p of data) {
       const hora = new Date(p.notificado_el || p.creado_el).toLocaleString('es-PE');
       const medio = (p.origen === 'plin' ? 'Plin' : 'Yape') + (p.app && p.app.toLowerCase() !== p.origen ? ' · ' + p.app : '');
-      html += `<tr><td>${esc(hora)}</td><td>${esc(medio)}</td><td>${esc(p.pagador || '—')}</td>
-        <td><b>S/ ${Number(p.monto).toFixed(2)}</b></td><td>${p.codigo ? '<span class="pill ok">' + esc(p.codigo) + '</span>' : '—'}</td>
-        <td style="font-size:12px;color:#6E6787;max-width:280px">${esc(p.texto || '')}</td></tr>`;
+      h += `<tr><td>${esc(hora)}</td><td>${esc(medio)}</td><td>${esc(p.pagador || '—')}</td><td><b>${soles(p.monto)}</b></td>
+        <td>${p.codigo ? '<span class="pill p-cod">' + esc(p.codigo) + '</span>' : '—'}</td><td class="texto">${esc(p.texto || '')}</td></tr>`;
     }
-    cont.innerHTML = html + '</table>';
-  } catch(e) { cont.innerHTML = '<span class="err">Error: ' + esc(e.message) + '</span>'; }
+    abrirDetalle('Pagos de ' + n.handle, h + '</table></div>');
+  } catch (e) { abrirDetalle('Pagos de ' + n.handle, '<p class="err">' + esc(e.message) + '</p>'); }
+}
+let equipoActual = [], equipoNegocio = "";
+async function verEquipo(i) {
+  const n = negocios[i];
+  abrirDetalle('Equipo de ' + n.handle, '<p class="vacio">Cargando…</p>');
+  try {
+    equipoActual = await rpc('admin_trabajadores', { p_negocio: n.id });
+    equipoNegocio = n.handle;
+    let h = equipoActual.length ? '<div class="tabla"><table><tr><th>Usuario</th><th>Celular</th><th>Creado</th><th></th></tr>' : '<p class="vacio">Este negocio no tiene trabajadores.</p>';
+    equipoActual.forEach((t, k) => {
+      h += `<tr><td><b>${esc(t.nombre)}</b></td><td>${t.conectado ? '<span class="pill p-ok">conectado</span>' : '<span class="pill">aún no entra</span>'}</td>
+        <td>${esc(new Date(t.creado_el).toLocaleDateString('es-PE'))}</td>
+        <td><button class="btn suave mini" onclick="claveTrabajador(${k})">Cambiar contraseña</button></td></tr>`;
+    });
+    if (equipoActual.length) h += '</table></div>';
+    h += '<p class="aviso">El dueño crea y borra trabajadores desde su app (pestaña Equipo). Aquí puedes ponerles una contraseña nueva si la olvidan.</p>';
+    abrirDetalle('Equipo de ' + n.handle, h);
+  } catch (e) { abrirDetalle('Equipo de ' + n.handle, '<p class="err">' + esc(e.message) + '</p>'); }
+}
+function claveTrabajador(k) {
+  const t = equipoActual[k];
+  cambiarClave(t.user_id, `el trabajador "${t.nombre}" de ${equipoNegocio}`);
 }
 
-async function patch(id, body) {
-  const r = await fetch(base()+'/rest/v1/negocios?id=eq.'+id, { method:'PATCH', headers:H(), body:JSON.stringify(body) });
-  if (!r.ok) alert('Error: '+JSON.stringify(await r.json())); else cargar();
-}
-function toggle(id, estado) { patch(id, { estado: estado==='active'?'suspended':'active' }); }
-function renovar(id, actual) {
-  // Sugerir un mes más desde hoy.
-  const base = new Date(); base.setMonth(base.getMonth()+1);
-  const sug = base.toISOString().slice(0,10);
-  const v = prompt('Nueva fecha de vencimiento (AAAA-MM-DD):', sug);
-  if (v) patch(id, { vence_el: v, estado:'active' });
-}
-async function borrar(id, ownerUid, handle) {
-  if (!confirm('¿Eliminar el negocio "'+handle+'" y su dueño? Esto borra todo (trabajadores, pagos).')) return;
-  const r = await fetch(base()+'/auth/v1/admin/users/'+ownerUid, { method:'DELETE', headers:H() });
-  if (!r.ok) alert('Error: '+JSON.stringify(await r.json())); else cargar();
-}
+iniciar();
 </script>
 </body>
 </html>
