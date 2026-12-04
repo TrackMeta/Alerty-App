@@ -111,8 +111,7 @@
       <details id="crearCaja">
         <summary>Crear negocio</summary>
         <div class="grid">
-          <label class="campo"><span>Negocio (con esto entran, sin espacios)</span><input id="cHandle" placeholder="bodega-bertha"></label>
-          <label class="campo"><span>Nombre visible</span><input id="cNombre" placeholder="Bodega Bertha"></label>
+          <label class="campo"><span>Nombre del negocio (así lo escriben al entrar)</span><input id="cNombre" placeholder="Soluciones Prácticas" oninput="$('cCodigo').textContent = normalizarNegocio(this.value) || '—'"><small style="display:block;color:var(--gris);font-size:12px;margin:4px 0 0 4px">Se guarda como: <b id="cCodigo">—</b> (también vale escribirlo con espacios, tildes o mayúsculas)</small></label>
           <label class="campo"><span>Correo del dueño</span><input id="cCorreo" type="email" placeholder="dueno@correo.com"></label>
           <label class="campo"><span>Contraseña del dueño</span>
             <span class="con-boton"><input id="cClave" placeholder="mínimo 6"><button class="btn suave mini" type="button" onclick="$('cClave').value = claveAlAzar()">Generar</button></span></label>
@@ -148,6 +147,10 @@ let negocios = [];
 
 // Texto que viene de afuera nunca se pone como HTML.
 function esc(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+/** Igual que en la app y la web: "Soluciones Prácticas" -> "soluciones-practicas". */
+function normalizarNegocio(t) {
+  return String(t || '').trim().toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 function soles(v) { return 'S/ ' + Number(v || 0).toFixed(2); }
 function hoyMas(meses, desde) {
   const d = desde ? new Date(desde + 'T00:00:00') : new Date();
@@ -271,12 +274,13 @@ async function crearNegocio() {
   try {
     const clave = $('cClave').value;
     await rpc('admin_crear_negocio', {
-      p_handle: $('cHandle').value, p_nombre: $('cNombre').value, p_correo: $('cCorreo').value,
+      p_handle: normalizarNegocio($('cNombre').value), p_nombre: $('cNombre').value.trim(), p_correo: $('cCorreo').value,
       p_clave: clave, p_vence: $('cVence').value || null, p_max: parseInt($('cMax').value || '5', 10)
     });
     msg.className = 'err ok';
-    msg.textContent = `✓ Listo. Dale al dueño: negocio "${$('cHandle').value.trim().toLowerCase()}", correo ${$('cCorreo').value.trim().toLowerCase()} y su contraseña.`;
-    ['cHandle', 'cNombre', 'cCorreo', 'cClave'].forEach(id => $(id).value = '');
+    msg.textContent = `✓ Listo. Dale al dueño: negocio "${$('cNombre').value.trim()}", correo ${$('cCorreo').value.trim().toLowerCase()} y su contraseña.`;
+    ['cNombre', 'cCorreo', 'cClave'].forEach(id => $(id).value = '');
+    $('cCodigo').textContent = '—';
     cargar();
   } catch (e) { msg.textContent = '✗ ' + e.message; }
 }

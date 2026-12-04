@@ -1,4 +1,4 @@
 :HL["/Alerty-App/entrar/_next/static/chunks/0zole-18aibgc.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"dgfAqEFG_QkoOvDDmS5VH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Md8KnOw7zU4UciDvSqLk0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
